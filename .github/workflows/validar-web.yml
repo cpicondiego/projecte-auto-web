@@ -1,0 +1,45 @@
+name: Validar projecte web HTML CSS JS
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validar-projecte-web:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descarregar el repositori
+        uses: actions/checkout@v4
+
+      - name: Mostrar estructura del projecte
+        run: ls -R
+
+      - name: Comprovar fitxers obligatoris
+        run: |
+          test -f index.html || (echo "Falta index.html" && exit 1)
+          test -f css/style.css || (echo "Falta css/style.css" && exit 1)
+          test -f js/script.js || (echo "Falta js/script.js" && exit 1)
+          test -f README.md || (echo "Falta README.md" && exit 1)
+
+      - name: Comprovar que els fitxers no estan buits
+        run: |
+          test -s index.html || (echo "index.html està buit" && exit 1)
+          test -s css/style.css || (echo "css/style.css està buit" && exit 1)
+          test -s js/script.js || (echo "js/script.js està buit" && exit 1)
+          test -s README.md || (echo "README.md està buit" && exit 1)
+
+      - name: Comprovar enllaç al CSS
+        run: |
+          grep -q 'css/style.css' index.html || (echo "index.html no enllaça css/style.css" && exit 1)
+
+      - name: Comprovar enllaç al JavaScript
+        run: |
+          grep -q 'js/script.js' index.html || (echo "index.html no enllaça js/script.js" && exit 1)
+
+      - name: Resultat final
+        run: echo "El projecte web té una estructura correcta."
