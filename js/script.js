@@ -1,0 +1,1 @@
+console.log("Projecte web carregat correctament");
